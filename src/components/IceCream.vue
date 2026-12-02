@@ -43,6 +43,7 @@ const mapAreas: MapArea[] = [
 ]
 
 const selectMapArea = (area: MapArea) => {
+  if (showModal.value) closeModal()
   center.value = area.center
   zoom.value = window.matchMedia('(max-width: 768px)').matches ? area.mobileZoom : area.zoom
   activeMapArea.value = area.id

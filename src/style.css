@@ -353,6 +353,12 @@ code {
   background: var(--surface);
 }
 
+@media (min-width: 1025px) {
+  .map-frame {
+    height: min(800px, 80vh);
+  }
+}
+
 .leaflet-marker-icon {
   cursor: pointer;
   transition: filter 0.16s ease;
@@ -553,7 +559,12 @@ code {
   padding: 20px;
 
   @media (max-width: 768px) {
-    padding: 10px;
+    --modal-top-space: max(10px, env(safe-area-inset-top, 0px));
+    --modal-bottom-space: max(56px, env(safe-area-inset-bottom, 0px));
+    bottom: auto;
+    height: 100vh;
+    height: 100dvh;
+    padding: var(--modal-top-space) 10px var(--modal-bottom-space);
   }
 }
 
@@ -577,8 +588,13 @@ code {
   white-space: pre-line;
   animation: slideIn 0.3s ease-out;
 
-  @media (max-width: 768px) {
-    max-height: 95vh;
+}
+
+@media (max-width: 768px) {
+  .modal-container,
+  .modal-content {
+    max-height: calc(100vh - var(--modal-top-space) - var(--modal-bottom-space));
+    max-height: calc(100dvh - var(--modal-top-space) - var(--modal-bottom-space));
   }
 }
 
