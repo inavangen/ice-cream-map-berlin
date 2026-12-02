@@ -25,6 +25,28 @@ import arcades from "./arcades.json"
 
 let zoom = ref(5)
 let center = ref<[number, number]>([55.607867,12.990962])  // Center of Denmark
+const activeMapArea = ref<string | null>(null)
+
+type MapArea = {
+  id: string
+  label: string
+  center: [number, number]
+  zoom: number
+  mobileZoom: number
+}
+
+const mapAreas: MapArea[] = [
+  { id: 'world', label: 'World', center: [20, 0], zoom: 2, mobileZoom: 1 },
+  { id: 'europe', label: 'Europe', center: [53.5, 15], zoom: 4, mobileZoom: 2 },
+  { id: 'nordics', label: 'Nordics', center: [59.3293, 18.0686], zoom: 5, mobileZoom: 3 },
+  { id: 'berlin', label: 'Berlin', center: [52.5036165, 13.4071315], zoom: 12, mobileZoom: 11 }
+]
+
+const selectMapArea = (area: MapArea) => {
+  center.value = area.center
+  zoom.value = window.matchMedia('(max-width: 768px)').matches ? area.mobileZoom : area.zoom
+  activeMapArea.value = area.id
+}
 
 // Modal state
 const showModal = ref(false)
@@ -105,8 +127,22 @@ onMounted(() => {
       <p><b>A map over Rebecca's favorite Ice Creams</b></p>
     </div>
     
+    <div class="map-shortcuts" role="group" aria-label="Map area shortcuts">
+      <button
+        v-for="area in mapAreas"
+        :key="area.id"
+        type="button"
+        class="map-shortcut"
+        :class="{ 'is-active': activeMapArea === area.id }"
+        :aria-pressed="activeMapArea === area.id"
+        @click="selectMapArea(area)"
+      >
+        {{ area.label }}
+      </button>
+    </div>
+
     <!-- Map view and pins -->
-    <div style="height: 600px; width: 100%; border: 1px solid #A34390; border-radius: 8px; overflow: hidden;">
+    <div class="map-frame">
       <l-map ref="map" v-model:zoom="zoom" v-model:center="center" :useGlobalLeaflet="false" :options="{ scrollWheelZoom: false }">
         <l-tile-layer 
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -122,25 +158,22 @@ onMounted(() => {
         >
           <l-popup>
             <div class="popup-content">
-              <!-- Circular thumbnail -->
               <div class="popup-thumbnail-wrapper">
                 <img 
                   :src="getImageUrl(arcade)"
-                  alt="Arcade thumbnail"
+                  alt="Ice cream shop"
                   class="popup-circular-thumb"
                 />
               </div>
-              
-              <b>{{ arcade.properties.name }}</b><br>
-              <i>{{ arcade.properties.address }}</i> <br><br>
-              <span class="description">{{ arcade.properties.description }}</span><br>
-              <b>Rating: </b> {{ arcade.properties.rating }}
-              
-              <!-- Pink "Read full review" button -->
-              <button class="popup-button" @click="openModal(arcade)">
-                Read full review
-              </button>
-              
+              <div class="popup-details">
+                <b class="popup-title">{{ arcade.properties.name }}</b>
+                <i class="popup-address">{{ arcade.properties.address }}</i>
+                <span class="description">{{ arcade.properties.description }}</span>
+                <p class="popup-rating"><b>Rating:</b> {{ arcade.properties.rating }}</p>
+                <button class="popup-button" @click="openModal(arcade)">
+                  Read full review
+                </button>
+              </div>
             </div>
           </l-popup>
         </l-marker>
@@ -152,19 +185,16 @@ onMounted(() => {
 <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
   <div class="modal-container">
     <div class="modal-content">
-      <button class="modal-close" @click="closeModal">&times;</button>
-      
-      <div class="modal-header">
-        <h2>{{ selectedLocation?.properties?.name || 'Location Details' }}</h2>
-      </div>
-      
-      <!-- Image in larger popup -->
       <div class="modal-image-wrapper">
-        <img 
+        <img
           :src="getImageUrl(selectedLocation)"
           alt="Location image"
           class="modal-large-image"
         />
+      </div>
+      <div class="modal-header">
+        <h2>{{ selectedLocation?.properties?.name || 'Location Details' }}</h2>
+        <button class="modal-close" @click="closeModal" aria-label="Close dialog">&times;</button>
       </div>
       
       <div class="modal-body">
