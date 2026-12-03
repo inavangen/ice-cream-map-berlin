@@ -25,6 +25,7 @@ import arcades from "./arcades.json"
 
 let zoom = ref(5)
 let center = ref<[number, number]>([55.607867,12.990962])  // Center of Denmark
+const mapRef = ref<InstanceType<typeof LMap> | null>(null)
 const activeMapArea = ref<string | null>(null)
 
 type MapArea = {
@@ -44,6 +45,7 @@ const mapAreas: MapArea[] = [
 
 const selectMapArea = (area: MapArea) => {
   if (showModal.value) closeModal()
+  mapRef.value?.leafletObject?.closePopup()
   center.value = area.center
   zoom.value = window.matchMedia('(max-width: 768px)').matches ? area.mobileZoom : area.zoom
   activeMapArea.value = area.id
@@ -144,7 +146,7 @@ onMounted(() => {
 
     <!-- Map view and pins -->
     <div class="map-frame">
-      <l-map ref="map" v-model:zoom="zoom" v-model:center="center" :useGlobalLeaflet="false" :options="{ scrollWheelZoom: false }">
+      <l-map ref="mapRef" v-model:zoom="zoom" v-model:center="center" :useGlobalLeaflet="false" :options="{ scrollWheelZoom: false }">
         <l-tile-layer 
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           layer-type="base"

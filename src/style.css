@@ -347,7 +347,6 @@ code {
   min-height: 360px;
   width: 100%;
   border: 2px solid var(--outline-color);
-  border-bottom-width: 5px;
   border-radius: 12px;
   overflow: hidden;
   background: var(--surface);
@@ -372,7 +371,7 @@ code {
    POPUP STYLES (Leaflet)
    ======================================== */
 
-.leaflet-popup-content-wrapper {
+#app .leaflet-popup .leaflet-popup-content-wrapper {
   padding: 0;
   border: 2px solid var(--outline-color);
   border-bottom-width: 5px;
@@ -423,26 +422,31 @@ code {
 
 .popup-content {
   color: #514d4a;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .popup-details {
-  padding: 10px 10px 12px;
+  padding: 8px 10px 10px;
 }
 
 .popup-title {
   display: block;
   margin-bottom: 2px;
   color: #302b28;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.3;
 }
 
 .popup-address {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: #746b66;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .description {
@@ -451,26 +455,27 @@ code {
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.35;
 }
 
-.popup-rating {
-  margin-top: 6px;
-  font-size: 13px;
+#app .leaflet-popup .popup-rating {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .popup-button {
   width: 100%;
-  margin-top: 8px;
-  padding: 8px 12px;
+  margin-top: 6px;
+  padding: 7px 10px;
   border: 2px solid var(--outline-color);
   border-bottom-width: 4px;
   border-radius: 8px;
   background: #ffcd9b;
   color: var(--outline-color);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 
@@ -523,22 +528,6 @@ code {
     padding: 8px 8px 10px;
   }
 
-  .popup-title {
-    font-size: 15px;
-  }
-
-  .popup-address {
-    font-size: 11px;
-  }
-
-  .description {
-    font-size: 12px;
-  }
-
-  .popup-rating,
-  .popup-button {
-    font-size: 12px;
-  }
 }
 
 /* ========================================
@@ -555,7 +544,7 @@ code {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  z-index: 2000;
   padding: 20px;
 
   @media (max-width: 768px) {
