@@ -219,6 +219,10 @@ code {
   }
 }
 
+#center .logo {
+  padding-top: 100px;
+}
+
 /* Next Steps Section */
 #next-steps {
   display: flex;
@@ -352,6 +356,10 @@ code {
   background: var(--surface);
 }
 
+.map-frame .leaflet-container {
+  background-color: #aad3df;
+}
+
 @media (min-width: 1025px) {
   .map-frame {
     height: min(800px, 80vh);
@@ -415,67 +423,56 @@ code {
 }
 
 #app .leaflet-popup .leaflet-popup-content {
-  width: 240px;
-  min-width: 220px;
+  width: 220px;
+  min-width: 210px;
   margin: 0;
 }
 
 .popup-content {
   color: #514d4a;
-  font-size: 13px;
-  line-height: 1.35;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 .popup-details {
-  padding: 8px 10px 10px;
+  padding: 7px 9px 9px;
 }
 
 .popup-title {
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   color: #302b28;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.3;
-}
-
-.popup-address {
-  display: block;
-  margin-bottom: 4px;
-  color: #746b66;
-  font-size: 11px;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .description {
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11px;
+  line-height: 1.3;
 }
 
 #app .leaflet-popup .popup-rating {
-  margin: 4px 0 0;
-  font-size: 12px;
-  line-height: 1.35;
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.3;
 }
 
 .popup-button {
   width: 100%;
-  margin-top: 6px;
-  padding: 7px 10px;
+  margin-top: 5px;
+  padding: 6px 9px;
   border: 2px solid var(--outline-color);
   border-bottom-width: 4px;
   border-radius: 8px;
   background: #ffcd9b;
   color: var(--outline-color);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 
@@ -491,7 +488,7 @@ code {
 
 .popup-thumbnail-wrapper {
   width: 100%;
-  height: 120px;
+  height: 100px;
   overflow: hidden;
 }
 
@@ -516,16 +513,18 @@ code {
 
   #center .logo {
     width: 100%;
+    padding-top: 16px;
   }
 
   #center .logo img {
     display: block;
-    width: min(100%, 400px);
+    width: min(75vw, 300px);
     height: auto;
+    margin-inline: auto;
   }
 
-  .popup-details {
-    padding: 8px 8px 10px;
+  .popup-thumbnail-wrapper {
+    height: 90px;
   }
 
 }

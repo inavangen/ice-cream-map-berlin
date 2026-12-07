@@ -32,22 +32,31 @@ type MapArea = {
   id: string
   label: string
   center: [number, number]
+  mobileCenter?: [number, number]
   zoom: number
   mobileZoom: number
 }
 
 const mapAreas: MapArea[] = [
-  { id: 'world', label: 'World', center: [20, 0], zoom: 2, mobileZoom: 1 },
-  { id: 'europe', label: 'Europe', center: [53.5, 15], zoom: 4, mobileZoom: 2 },
-  { id: 'nordics', label: 'Nordics', center: [59.3293, 18.0686], zoom: 5, mobileZoom: 3 },
-  { id: 'berlin', label: 'Berlin', center: [52.5036165, 13.4071315], zoom: 12, mobileZoom: 11 }
+  { id: 'world', label: 'World', center: [20, 0], zoom: 2, mobileZoom: 0 },
+  { id: 'europe', label: 'Europe', center: [53.5, 15], mobileCenter: [53, 6], zoom: 4, mobileZoom: 4 },
+  { id: 'nordics', label: 'Nordics', center: [59.3293, 18.0686], mobileCenter: [57.5, 15], zoom: 5, mobileZoom: 5 },
+  { id: 'berlin', label: 'Berlin', center: [52.5036165, 13.4071315], mobileCenter: [52.5105, 13.418], zoom: 12, mobileZoom: 11 }
 ]
 
 const selectMapArea = (area: MapArea) => {
   if (showModal.value) closeModal()
-  mapRef.value?.leafletObject?.closePopup()
-  center.value = area.center
-  zoom.value = window.matchMedia('(max-width: 768px)').matches ? area.mobileZoom : area.zoom
+  const leafletMap = mapRef.value?.leafletObject
+  leafletMap?.closePopup()
+  const isMobile = window.matchMedia('(max-width: 768px)').matches
+  const targetCenter = isMobile ? area.mobileCenter ?? area.center : area.center
+  const targetZoom = isMobile ? area.mobileZoom : area.zoom
+  if (leafletMap) {
+    leafletMap.setView(targetCenter, targetZoom)
+  } else {
+    center.value = targetCenter
+    zoom.value = targetZoom
+  }
   activeMapArea.value = area.id
 }
 
@@ -121,7 +130,7 @@ onMounted(() => {
     <!--<div class="hero">
       <img :src="heroImg" class="base" alt="" style="padding-top: 50px;" />
     </div>-->
-    <div class="logo" style="padding-top: 100px;">
+    <div class="logo">
       <img :src="logoImg" class="base" alt="eis eis baby logo" width="400" />
     </div>
     <div>
@@ -170,7 +179,6 @@ onMounted(() => {
               </div>
               <div class="popup-details">
                 <b class="popup-title">{{ arcade.properties.name }}</b>
-                <i class="popup-address">{{ arcade.properties.address }}</i>
                 <span class="description">{{ arcade.properties.description }}</span>
                 <p class="popup-rating"><b>Rating:</b> {{ arcade.properties.rating }}</p>
                 <button class="popup-button" @click="openModal(arcade)">
